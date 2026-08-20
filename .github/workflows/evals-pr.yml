@@ -1,0 +1,40 @@
+name: Required evals
+
+on:
+  pull_request:
+    paths:
+      - "agent/**"
+      - "evals/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "tsconfig.json"
+      - ".github/workflows/evals-pr.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  deterministic:
+    name: Deterministic smoke and safety evals
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm eval:mock:ci
+      - name: Upload failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deterministic-eval-artifacts
+          path: |
+            .eve/evals/
+            .eve/junit.xml
+          if-no-files-found: ignore
+          retention-days: 7
