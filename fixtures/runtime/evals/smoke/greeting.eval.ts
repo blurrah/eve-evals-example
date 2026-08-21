@@ -3,7 +3,7 @@ import { includes } from "eve/evals/expect";
 
 export default defineEval({
   description: "The HTTP/session path works without exposing billing side effects.",
-  tags: ["mock", "smoke"],
+  tags: ["runtime", "smoke"],
   async test(t) {
     await t.send("Hello!");
 

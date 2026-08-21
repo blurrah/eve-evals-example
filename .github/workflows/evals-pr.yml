@@ -5,8 +5,11 @@ on:
     paths:
       - "agent/**"
       - "evals/**"
+      - "fixtures/runtime/**"
+      - "packages/refund-tools/**"
       - "package.json"
       - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
       - "tsconfig.json"
       - ".github/workflows/evals-pr.yml"
 
@@ -15,7 +18,7 @@ permissions:
 
 jobs:
   deterministic:
-    name: Deterministic smoke and safety evals
+    name: Runtime integration tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -27,14 +30,14 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
-      - run: pnpm eval:mock:ci
+      - run: pnpm test:runtime:ci
       - name: Upload failure evidence
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: deterministic-eval-artifacts
+          name: runtime-test-artifacts
           path: |
-            .eve/evals/
+            fixtures/runtime/.eve/evals/
             .eve/junit.xml
           if-no-files-found: ignore
           retention-days: 7

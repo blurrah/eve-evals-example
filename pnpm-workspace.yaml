@@ -1,3 +1,6 @@
+packages:
+  - "."
+  - "packages/*"
 minimumReleaseAgeExclude:
   - "@ai-sdk/*"
   - "@rolldown/*"

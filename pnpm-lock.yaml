@@ -10,6 +10,9 @@ importers:
 
   .:
     dependencies:
+      '@eve-evals-example/refund-tools':
+        specifier: workspace:*
+        version: link:packages/refund-tools
       '@vercel/connect':
         specifier: 0.4.3
         version: 0.4.3(ai@7.0.68(zod@4.4.3))(eve@0.38.3(ai@7.0.68(zod@4.4.3)))
@@ -29,6 +32,8 @@ importers:
       typescript:
         specifier: 7.0.2
         version: 7.0.2
+
+  packages/refund-tools: {}
 
 packages:
 

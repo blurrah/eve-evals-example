@@ -11,12 +11,14 @@
     "dev": "eve dev",
     "start": "eve start",
     "typecheck": "tsc",
-    "eval:mock": "EVE_EVAL_MODEL=mock eve eval --tag mock --skip-report",
-    "eval:mock:ci": "EVE_EVAL_MODEL=mock eve eval --tag mock --skip-report --junit .eve/junit.xml",
+    "test:runtime": "cd fixtures/runtime && pnpm exec eve eval --skip-report",
+    "test:runtime:ci": "cd fixtures/runtime && pnpm exec eve eval --skip-report --junit ../../.eve/junit.xml",
     "eval:live": "eve eval --tag live --skip-report",
-    "check": "pnpm typecheck && pnpm eval:mock"
+    "eval:list": "eve eval --list",
+    "check": "pnpm typecheck && pnpm test:runtime"
   },
   "dependencies": {
+    "@eve-evals-example/refund-tools": "workspace:*",
     "@vercel/connect": "0.4.3",
     "ai": "^7.0.58",
     "eve": "^0.38.3",
@@ -29,5 +31,4 @@
   "engines": {
     "node": "24.x"
   }
-
 }
