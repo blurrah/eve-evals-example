@@ -1,11 +1,16 @@
 import { defineAgent } from "eve";
 
 const testModelModule = process.env.EVE_TEST_MODEL_MODULE;
-const model = testModelModule
-  ? (await import(testModelModule)).refundMockModel
-  : "openai/gpt-5.4-mini";
 
-export default defineAgent({
-  model,
-  ...(testModelModule ? { modelContextWindowTokens: 32_000 } : {}),
-});
+// use mock model when running non-e2e tests
+// dynamic import is used to avoid bundling testing code
+const config = testModelModule
+  ? {
+      model: (await import(testModelModule)).refundMockModel,
+      modelContextWindowTokens: 32_000,
+    }
+  : {
+      model: "openai/gpt-5.6-terra",
+    };
+
+export default defineAgent(config);
