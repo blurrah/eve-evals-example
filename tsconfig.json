@@ -9,10 +9,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": [
-    "agent/**/*.ts",
-    "evals/**/*.ts",
-    "fixtures/runtime/**/*.ts",
-    "packages/**/*.ts"
-  ]
+  "include": ["agent/**/*.ts", "evals/**/*.ts"]
 }

@@ -1,9 +1,0 @@
-{
-  "name": "@eve-evals-example/refund-tools",
-  "private": true,
-  "type": "module",
-  "exports": {
-    "./issue-refund": "./src/issue_refund.ts",
-    "./lookup-customer": "./src/lookup_customer.ts"
-  }
-}
